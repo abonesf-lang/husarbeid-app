@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+:root {
+    --bg-gradient: radial-gradient(circle at top left, #1a1c2c, #4a192c);
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-blur: blur(12px);
+    --text-color: #ffffff;
+    --accent-color: #ff4d94;
+    --secondary-accent: #00d2ff;
+    --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-color);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    box-shadow: var(--shadow);
+}
+
+header h1 {
+    font-weight: 600;
+    letter-spacing: -1px;
+    margin: 0;
+    background: linear-gradient(to right, #fff, var(--secondary-accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 40px;
+}
+
+/* Glass Card Style */
+.card,
+.child-box,
+#taskHistory,
+main>div {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+/* Grid for index page */
+.child-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+.child-box {
+    text-decoration: none;
+    color: white;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.child-box:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: rgba(255, 255, 255, 0.15);
+    border-color: var(--secondary-accent);
+}
+
+.child-box img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    border: 3px solid var(--glass-border);
+    object-fit: cover;
+}
+
+/* Spin Wheel Styling */
+#chart {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+    filter: drop-shadow(var(--shadow));
+}
+
+.chartholder text {
+    fill: white !important;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+}
+
+/* Buttons */
+button,
+#approveTask {
+    background: linear-gradient(45deg, var(--accent-color), #ff758c);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(255, 77, 148, 0.3);
+    display: block;
+    margin: 1rem auto;
+}
+
+button:hover,
+#approveTask:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 77, 148, 0.5);
+    filter: brightness(1.1);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Typography & Info */
+#question h1 {
+    font-size: 1.5rem;
+    margin: 2rem 0;
+    font-weight: 300;
+}
+
+#taskStatus,
+#balance {
+    font-size: 1.1rem;
+    margin: 1rem 0;
+    padding: 1rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Table */
+#taskHistory {
+    width: 100%;
+    margin-top: 2rem;
+    overflow: hidden;
+    padding: 0;
+    /* Remove padding for table card */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+th {
+    background: rgba(255, 255, 255, 0.1);
+    font-weight: 600;
+    color: var(--secondary-accent);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* Actions in Table */
+#taskHistory button {
+    margin: 0 4px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    background: var(--secondary-accent);
+}
+
+/* Links */
+a.back-link {
+    display: table;
+    margin: 3rem auto 0;
+    color: var(--secondary-accent);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+a.back-link:hover {
+    letter-spacing: 1px;
+    opacity: 0.8;
+}
+
+/* Bank Section */
+.bank-section {
+    margin-top: 4rem;
+    padding: 2.5rem;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    border: 1px solid rgba(255, 215, 0, 0.3);
+    /* Gold hint */
+    position: relative;
+    overflow: hidden;
+}
+
+.bank-section::before {
+    content: '💰';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 5rem;
+    opacity: 0.1;
+    transform: rotate(20deg);
+}
+
+.bank-section h2 {
+    margin: 0 0 1rem 0;
+    font-size: 1.8rem;
+    background: linear-gradient(to right, #ffd700, #ffae00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 600;
+}
+
+#bankBalance {
+    font-size: 3.5rem;
+    font-weight: 600;
+    margin: 0;
+    color: #fff;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}
+
+/* D3 specifically */
+.slice path {
+    stroke: var(--glass-border);
+    stroke-width: 2px;
+}

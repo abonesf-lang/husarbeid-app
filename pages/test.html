@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barn 1 - Hjemme-oppgaver</title>
+    <link rel="stylesheet" href="../styles.css">
+    <script src="https://d3js.org/d3.v3.min.js" charset="utf-8"></script>
+</head>
+<body>
+    <header>
+        <h1>Barn 1 - Hjemme-oppgaver</h1>
+    </header>
+    <main>
+        <div id="chart"></div>
+        <div id="question"><h1></h1></div>
+        <button id="approveTask" style="display: none;">Godkjenn oppgave</button>
+        <div id="taskStatus"></div>
+        <div id="balance"></div>
+        <h2>Oppgavehistorikk:</h2>
+        <ul id="taskHistory"></ul>
+        <a href="../index.html">Tilbake til forsiden</a>
+    </main>
+    <script src="../js/spin-wheel.js"></script>
+	<script src="../js/child-tasks.js"></script>
+<script>
+    // Sett barnets ID (endre dette for hvert barn)
+    const childId = 'child1';
+</script>
+</body>
+</html>

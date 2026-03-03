@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="no">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ola - Hjemme-oppgaver</title>
+    <link rel="stylesheet" href="../styles.css">
+    <script src="https://d3js.org/d3.v3.min.js" charset="utf-8"></script>
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1>Ola - Hjemme-oppgaver</h1>
+    </header>
+    <main>
+        <div id="chart"></div>
+        <div id="question">
+            <h1></h1>
+        </div>
+        <button id="approveTask" style="display: none;">Godkjenn oppgave</button>
+        <div id="taskStatus"></div>
+        <div id="balance"></div>
+        <h2>Oppgavehistorikk:</h2>
+        <table id="taskHistory">
+            <thead>
+                <tr>
+                    <th>Dato</th>
+                    <th>Oppgave</th>
+                    <th>Beløp</th>
+                    <th>Handlinger</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Oppgaver vil bli lagt til her dynamisk -->
+            </tbody>
+        </table>
+        <ul id="taskHistory"></ul>
+        <div id="bank" class="bank-section">
+            <h2>Sparebanken</h2>
+            <p id="bankBalance">0 kr</p>
+        </div>
+        <a href="../index.html" class="back-link">Tilbake til forsiden</a>
+    </main>
+    <script src="../js/main-logic.js"></script>
+    <script>
+        initApp('ola');
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,16 @@
+# Firebase
+.firebase/
+firebase-debug.log*
+.firebaserc
+
+# Node modules (hvis de finnes)
+node_modules/
+
+# OS filer
+.DS_Store
+Thumbs.db
+
+# IDE filer
+.vscode/
+.idea/
+*.swp
