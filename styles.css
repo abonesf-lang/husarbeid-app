@@ -68,8 +68,10 @@ main>div {
 /* Grid for index page */
 .child-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 25px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 650px;
+    margin: 0 auto;
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
@@ -93,12 +95,13 @@ main>div {
 }
 
 .child-box img {
-    width: 100px;
-    height: 100px;
+    width: 180px;
+    height: 180px;
     border-radius: 50%;
-    margin-bottom: 1rem;
-    border: 3px solid var(--glass-border);
+    margin-bottom: 1.5rem;
+    border: 5px solid var(--glass-border);
     object-fit: cover;
+    box-shadow: var(--shadow);
 }
 
 /* Spin Wheel Styling */
