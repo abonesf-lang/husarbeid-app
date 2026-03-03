@@ -110,6 +110,13 @@ main>div {
     justify-content: center;
     margin-bottom: 2rem;
     filter: drop-shadow(var(--shadow));
+    max-width: 100%;
+    overflow: hidden;
+}
+
+#chart svg {
+    max-width: 100%;
+    height: auto;
 }
 
 .chartholder text {
@@ -152,13 +159,16 @@ button:active {
     font-weight: 300;
 }
 
-#taskStatus,
-#balance {
+#taskStatus {
     font-size: 1.1rem;
     margin: 1rem 0;
     padding: 1rem;
     border-radius: 12px;
     background: rgba(255, 255, 255, 0.05);
+}
+
+#taskStatus:empty {
+    display: none;
 }
 
 /* Table */
@@ -167,7 +177,6 @@ button:active {
     margin-top: 2rem;
     overflow: hidden;
     padding: 0;
-    /* Remove padding for table card */
 }
 
 table {
@@ -226,7 +235,6 @@ a.back-link:hover {
     text-align: center;
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
     border: 1px solid rgba(255, 215, 0, 0.3);
-    /* Gold hint */
     position: relative;
     overflow: hidden;
 }
@@ -263,4 +271,53 @@ a.back-link:hover {
 .slice path {
     stroke: var(--glass-border);
     stroke-width: 2px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+    header {
+        padding: 1.5rem 1rem;
+        margin-bottom: 2rem;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    main {
+        padding: 0 10px 30px;
+    }
+
+    .child-grid {
+        gap: 15px;
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 100%;
+    }
+
+    .child-box {
+        padding: 1.2rem 0.5rem;
+    }
+
+    .child-box img {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 1rem;
+        border-width: 3px;
+    }
+
+    #bankBalance {
+        font-size: 2.5rem;
+    }
+
+    .card,
+    .child-box,
+    #taskHistory,
+    main>div {
+        padding: 1.2rem;
+    }
+
+    #chart svg {
+        width: 100% !important;
+        height: auto !important;
+    }
 }

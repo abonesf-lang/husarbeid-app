@@ -31,53 +31,53 @@ try {
 // Task configuration for all children
 const allChildrenTasks = {
     'elias': [
-        { "label": "Vaske opp", "value": 1, "question": "Tjen 10 kroner ved å vaske opp" },
-        { "label": "Laste/losse oppvaskmaskin", "value": 2, "question": "Tjen 10 kroner ved å laste/losse oppvaskmaskinen" },
-        { "label": "Lage mat", "value": 3, "question": "Tjen 10 kroner ved å lage eller forberede måltider" },
-        { "label": "Pakke lunsj", "value": 4, "question": "Tjen 10 kroner ved å pakke lunsjer" },
-        { "label": "Støvsuge kjøkken", "value": 5, "question": "Tjen 10 kroner ved å feie eller støvsuge kjøkkenet" },
-        { "label": "Ta ut søpla", "value": 8, "question": "Tjen 10 kroner ved å ta ut søpla" },
-        { "label": "Rydde benker", "value": 9, "question": "Tjen 10 kroner ved å rydde benkene" },
-        { "label": "Rede senga", "value": 10, "question": "Tjen 10 kroner ved å re sengen" },
-        { "label": "Vanne planter", "value": 21, "question": "Tjen 10 kroner ved å vanne plantene" },
-        { "label": "Tørke støv", "value": 13, "question": "Tjen 10 kroner ved å tørke støv" },
-        { "label": "Moppe gulv", "value": 12, "question": "Tjen 10 kroner ved å moppe gulv" },
-        { "label": "Rydde rommet", "value": 39, "question": "Tjen 10 kroner ved å rydde rommet" }
+        { "label": "Vaske opp", "effort": "heavy", "question": "Vask opp for en belønning!" },
+        { "label": "Laste/losse oppvaskmaskin", "effort": "heavy", "question": "Hjelp til med oppvaskmaskinen" },
+        { "label": "Lage mat", "effort": "heavy", "question": "Hjelp til med matlagingen" },
+        { "label": "Pakke lunsj", "effort": "low", "question": "Pakk lunsjen din selv" },
+        { "label": "Støvsuge kjøkken", "effort": "heavy", "question": "Støvsug kjøkkengulvet" },
+        { "label": "Ta ut søpla", "effort": "low", "question": "Gå ut med søpla" },
+        { "label": "Rydde benker", "effort": "heavy", "question": "Rydd av kjøkkenbenkene" },
+        { "label": "Rede senga", "effort": "low", "question": "Re opp sengen din" },
+        { "label": "Vanne planter", "effort": "low", "question": "Gi plantene litt vann" },
+        { "label": "Tørke støv", "effort": "low", "question": "Tørk støv av overflater" },
+        { "label": "Moppe gulv", "effort": "heavy", "question": "Mopp gulvet der det trengs" },
+        { "label": "Rydde rommet", "effort": "heavy", "question": "Rydd rommet ditt skikkelig" }
     ],
     'alma': [
-        { "label": "Vaske opp", "value": 1, "question": "Tjen 10 kroner ved å vaske opp" },
-        { "label": "Laste/losse oppvaskmaskin", "value": 2, "question": "Tjen 10 kroner ved å laste/losse oppvaskmaskinen" },
-        { "label": "Pakke lunsj", "value": 4, "question": "Tjen 10 kroner ved å pakke lunsjer" },
-        { "label": "Støvsuge kjøkken", "value": 5, "question": "Tjen 10 kroner ved å feie eller støvsuge kjøkkenet" },
-        { "label": "Ta ut søpla", "value": 8, "question": "Tjen 10 kroner ved å ta ut søpla" },
-        { "label": "Rydde benker", "value": 9, "question": "Tjen 10 kroner ved å rydde benkene" },
-        { "label": "Rede senga", "value": 10, "question": "Tjen 10 kroner ved å re sengen" },
-        { "label": "Vanne planter", "value": 21, "question": "Tjen 10 kroner ved å vanne plantene" },
-        { "label": "Tørke støv", "value": 13, "question": "Tjen 10 kroner ved å tørke støv" },
-        { "label": "Rydde rommet", "value": 39, "question": "Tjen 10 kroner ved å rydde rommet" }
+        { "label": "Vaske opp", "effort": "heavy", "question": "Vask opp for en belønning!" },
+        { "label": "Laste/losse oppvaskmaskin", "effort": "heavy", "question": "Hjelp til med oppvaskmaskinen" },
+        { "label": "Pakke lunsj", "effort": "low", "question": "Pakk lunsjen din selv" },
+        { "label": "Støvsuge kjøkken", "effort": "heavy", "question": "Støvsug kjøkkengulvet" },
+        { "label": "Ta ut søpla", "effort": "low", "question": "Gå ut med søpla" },
+        { "label": "Rydde benker", "effort": "heavy", "question": "Rydd av kjøkkenbenkene" },
+        { "label": "Rede senga", "effort": "low", "question": "Re opp sengen din" },
+        { "label": "Vanne planter", "effort": "low", "question": "Gi plantene litt vann" },
+        { "label": "Tørke støv", "effort": "low", "question": "Tørk støv av overflater" },
+        { "label": "Rydde rommet", "effort": "heavy", "question": "Rydd rommet ditt skikkelig" }
     ],
     'ola': [
-        { "label": "Rydde leker", "value": 1, "question": "Ola kan rydde bort lekene" },
-        { "label": "Vanne planter", "value": 4, "question": "Ola får hjelp til å vanne plantene" },
-        { "label": "Bøker i hylle", "value": 5, "question": "Ola plukker opp bøker og setter dem i hylla" },
-        { "label": "Kos", "value": 7, "question": "Ola får kos" },
-        { "label": "Klem", "value": 8, "question": "Ola får en god klem" },
-        { "label": "Snuggle", "value": 9, "question": "Ola får snuggle" },
-        { "label": "Klær i kurv", "value": 11, "question": "Ola legger klær i skittentøyskurven" },
-        { "label": "Tørke støv nede", "value": 12, "question": "Ola tørker støv av lave hyller" },
-        { "label": "Hjelpe med varer", "value": 13, "question": "Ola hjelper til med dagligvarer" },
-        { "label": "Sortere bestikk", "value": 14, "question": "Ola hjelper til å sortere bestikk" }
+        { "label": "Rydde leker", "effort": "heavy", "question": "Rydd bort alle lekene dine" },
+        { "label": "Vanne planter", "effort": "low", "question": "Hjelp til å vanne plantene" },
+        { "label": "Bøker i hylle", "effort": "low", "question": "Sett bøkene dine på plass i hylla" },
+        { "label": "Kos", "effort": "low", "question": "Tjen litt penger ved å gi en god kos!" },
+        { "label": "Klem", "effort": "low", "question": "Gi en klem for en liten belønning" },
+        { "label": "Snuggle", "effort": "low", "question": "Tid for litt snuggling" },
+        { "label": "Klær i kurv", "effort": "low", "question": "Legg skittentøyet i kurven" },
+        { "label": "Tørke støv nede", "effort": "low", "question": "Tørk støv der du rekker opp" },
+        { "label": "Hjelpe med varer", "effort": "heavy", "question": "Hjelp til å bære inn dagligvarer" },
+        { "label": "Sortere bestikk", "effort": "heavy", "question": "Hjelp til å sortere bestikket" }
     ],
     'klara': [
-        { "label": "Kos", "value": 1, "question": "Klara får kos" },
-        { "label": "Klem", "value": 2, "question": "Klara får en god klem" },
-        { "label": "Snuggle", "value": 3, "question": "Klara får snuggle" },
-        { "label": "Masse klemmer", "value": 4, "question": "Klara får masse klemmer" },
-        { "label": "Bli holdt", "value": 5, "question": "Klara får bli holdt" },
-        { "label": "Kjærlighet", "value": 7, "question": "Klara får kjærlighet" },
-        { "label": "Fangtid", "value": 8, "question": "Klara får tid på fanget" },
-        { "label": "Varme klemmer", "value": 9, "question": "Klara får varme klemmer" },
-        { "label": "Verdsatt", "value": 10, "question": "Klara blir verdsatt" }
+        { "label": "Kos", "effort": "low", "question": "Klara får kos" },
+        { "label": "Klem", "effort": "low", "question": "Klara får en god klem" },
+        { "label": "Snuggle", "effort": "low", "question": "Klara får snuggle" },
+        { "label": "Masse klemmer", "effort": "low", "question": "Klara får masse klemmer" },
+        { "label": "Bli holdt", "effort": "low", "question": "Klara får bli holdt" },
+        { "label": "Kjærlighet", "effort": "low", "question": "Klara får kjærlighet" },
+        { "label": "Fangtid", "effort": "low", "question": "Klara får tid på fanget" },
+        { "label": "Varme klemmer", "effort": "low", "question": "Klara får varme klemmer" },
+        { "label": "Verdsatt", "effort": "low", "question": "Klara blir verdsatt" }
     ]
 };
 
@@ -116,11 +116,9 @@ function saveData() {
 }
 
 function updateDisplay() {
-    const balanceDisplay = document.getElementById('balance');
     const bankBalance = document.getElementById('bankBalance');
     const tbody = document.querySelector('#taskHistory tbody');
 
-    if (balanceDisplay) balanceDisplay.textContent = `Total saldo: ${childData.balance} kroner`;
     if (bankBalance) bankBalance.textContent = `${childData.balance} kr`;
 
     if (tbody) {
@@ -142,9 +140,29 @@ function updateDisplay() {
     }
 }
 
+function getRandomReward(effort) {
+    if (effort === "heavy") {
+        // Heavy-effort: 8-20 kr
+        return Math.floor(Math.random() * (20 - 8 + 1)) + 8;
+    } else {
+        // Low-effort (standard): 5-15 kr
+        return Math.floor(Math.random() * (15 - 5 + 1)) + 5;
+    }
+}
+
+// PIN for foreldre (du kan endre denne til hva du vil)
+const PARENT_PIN = "1234";
+
 function approveTask() {
     if (currentTask) {
-        const amount = 10;
+        const pinInput = prompt("Skriv inn foreldre-PIN for å godkjenne:");
+
+        if (pinInput !== PARENT_PIN) {
+            alert("Feil PIN! Oppgaven ble ikke godkjent.");
+            return;
+        }
+
+        const amount = getRandomReward(currentTask.effort);
         const taskDescription = currentTask.label;
 
         if (!childData.tasks) childData.tasks = [];
@@ -160,7 +178,7 @@ function approveTask() {
 
         const taskStatus = document.getElementById('taskStatus');
         const approveButton = document.getElementById('approveTask');
-        if (taskStatus) taskStatus.textContent = `Oppgave godkjent! Du har tjent ${amount} kroner.`;
+        if (taskStatus) taskStatus.textContent = `Oppgave godkjent! Du fikk en spill-bonus og tjente ${amount} kroner.`;
         if (approveButton) approveButton.style.display = 'none';
 
         updateDisplay();
