@@ -2,14 +2,16 @@
 let childData = { balance: 0, tasks: [] };
 let currentTask = null;
 let activeChildId = null;
-let database = null;
+let db = null;
+let auth = null;
+let currentUser = null;
+let unsubscribeSnapshot = null;
 
 // --- FIREBASE CONFIGURATION ---
-// Brukeren må lime inn sin egen konfigurasjon her
 const firebaseConfig = {
     apiKey: "AIzaSyBbiHUfTR0WqpH08QvT0-ymzUbqA-VwH8w",
     authDomain: "hjemme-oppgaver.firebaseapp.com",
-    databaseURL: "https://hjemme-oppgaver-default-rtdb.europe-west1.firebasedatabase.app/",
+    databaseURL: "https://hjemme-oppgaver-default-rtdb.europe-west1.firebasedatabase.app",
     projectId: "hjemme-oppgaver",
     storageBucket: "hjemme-oppgaver.firebasestorage.app",
     messagingSenderId: "671248236412",
@@ -17,15 +19,18 @@ const firebaseConfig = {
     measurementId: "G-GCS9B93S8D"
 };
 
-// Initialiser Firebase
-try {
-    if (firebaseConfig.apiKey && firebaseConfig.apiKey !== "DIN_API_KEY") {
-        firebase.initializeApp(firebaseConfig);
-        database = firebase.database();
-        console.log("Firebase initialized successfully");
-    }
-} catch (e) {
-    console.error("Firebase initialization failed:", e);
+if (!firebase.apps.length) {
+    firebase.initializeApp(firebaseConfig);
+}
+db = firebase.firestore();
+auth = firebase.auth();
+
+// --- AUTHENTICATION ---
+
+function signOutUser() {
+    auth.signOut().then(() => {
+        window.location.href = '../index.html';
+    });
 }
 
 // Task configuration for all children
@@ -81,37 +86,49 @@ const allChildrenTasks = {
     ]
 };
 
-// --- CORE DATA & LOCALSTORAGE LOGIC ---
+// --- CORE DATA & FIRESTORE LOGIC ---
 
 function initApp(childId) {
     activeChildId = childId;
 
-    // Last LocalStorage først som fallback
-    childData = JSON.parse(localStorage.getItem(childId)) || { balance: 0, tasks: [] };
+    auth.onAuthStateChanged(user => {
+        if (!user) {
+            window.location.href = '../index.html';
+            return;
+        }
+        currentUser = user;
 
-    // Hvis Firebase er oppsatt, lytt på endringer
-    if (database) {
-        const childRef = database.ref('children/' + childId);
-        childRef.on('value', (snapshot) => {
-            const data = snapshot.val();
-            if (data) {
-                childData = data;
+        // Inject user info + logout into header
+        const header = document.querySelector('header');
+        if (header && !document.getElementById('user-info')) {
+            const userInfo = document.createElement('div');
+            userInfo.id = 'user-info';
+            userInfo.innerHTML = `<span>${user.displayName || user.email}</span><button onclick="signOutUser()">Logg ut</button>`;
+            header.appendChild(userInfo);
+        }
+
+        // Cancel any previous Firestore listener
+        if (unsubscribeSnapshot) unsubscribeSnapshot();
+
+        const childRef = db.collection('users').doc(user.uid).collection('children').doc(childId);
+        unsubscribeSnapshot = childRef.onSnapshot(doc => {
+            if (doc.exists) {
+                childData = doc.data();
                 if (!childData.tasks) childData.tasks = [];
-                localStorage.setItem(childId, JSON.stringify(childData));
-                updateDisplay();
+            } else {
+                childData = { balance: 0, tasks: [] };
+                childRef.set(childData);
             }
+            updateDisplay();
         });
-    }
 
-    // Initialiser D3 hjulet
-    initWheel(allChildrenTasks[childId]);
-    updateDisplay();
+        initWheel(allChildrenTasks[childId]);
+    });
 }
 
 function saveData() {
-    localStorage.setItem(activeChildId, JSON.stringify(childData));
-    if (database) {
-        database.ref('children/' + activeChildId).set(childData);
+    if (db && currentUser) {
+        db.collection('users').doc(currentUser.uid).collection('children').doc(activeChildId).set(childData);
     }
 }
 
@@ -142,10 +159,8 @@ function updateDisplay() {
 
 function getRandomReward(effort) {
     if (effort === "heavy") {
-        // Heavy-effort: 8-20 kr
         return Math.floor(Math.random() * (20 - 8 + 1)) + 8;
     } else {
-        // Low-effort (standard): 5-15 kr
         return Math.floor(Math.random() * (15 - 5 + 1)) + 5;
     }
 }
@@ -219,11 +234,11 @@ var padding = { top: 20, right: 40, bottom: 0, left: 0 },
     rotation = 0,
     oldrotation = 0,
     picked = 100000,
-    oldpick = [],
-    color = d3.scale.category20();
+    oldpick = [];
 
 function initWheel(data) {
-    d3.select('#chart').selectAll("*").remove(); // Clear existing wheel
+    var color = d3.scale.category20();
+    d3.select('#chart').selectAll("*").remove();
 
     var svg = d3.select('#chart')
         .append("svg")
@@ -263,14 +278,12 @@ function initWheel(data) {
 
     container.on("click", () => spin(data, vis, container));
 
-    // Pointer
     svg.append("g")
         .attr("transform", "translate(" + (w + padding.left + padding.right) + "," + ((h / 2) + padding.top) + ")")
         .append("path")
         .attr("d", "M-" + (r * .15) + ",0L0," + (r * .05) + "L0,-" + (r * .05) + "Z")
         .style({ "fill": "black" });
 
-    // Center button
     container.append("circle")
         .attr("cx", 0)
         .attr("cy", 0)
@@ -333,7 +346,6 @@ function onTaskSelected(task) {
     if (taskStatus) taskStatus.textContent = '';
 }
 
-// Add event listener for approve button when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
     const approveBtn = document.getElementById('approveTask');
     if (approveBtn) {
